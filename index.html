@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人笔记</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索笔记...">
+            </div>
+            <div class="tags-filter">
+                <select id="tagsFilter">
+                    <option value="">所有标签</option>
+                </select>
+            </div>
+            <div class="notes-list" id="notesList">
+                <!-- 笔记列表将通过JavaScript动态生成 -->
+            </div>
+            <button class="new-note-btn" id="newNoteBtn">新建笔记</button>
+        </aside>
+        <main class="main-content">
+            <div class="toolbar">
+                <button class="tool-btn" data-command="bold"><b>B</b></button>
+                <button class="tool-btn" data-command="italic"><i>I</i></button>
+                <button class="tool-btn" data-command="insertUnorderedList">• 列表</button>
+                <button class="tool-btn" data-command="createLink">🔗 链接</button>
+                <button class="tool-btn" id="markdownPreviewBtn">预览</button>
+                <button class="tool-btn" id="exportBtn">导出</button>
+                <div class="save-status" id="saveStatus">已保存</div>
+                <div class="word-count" id="wordCount">0 字</div>
+            </div>
+            <div class="editor-container">
+                <textarea id="noteContent" placeholder="开始编写笔记..."></textarea>
+                <div class="markdown-preview" id="markdownPreview" style="display: none;"></div>
+            </div>
+        </main>
+    </div>
+    <div class="export-modal" id="exportModal" style="display: none;">
+        <div class="modal-content">
+            <h3>导出笔记</h3>
+            <button class="export-option" data-format="markdown">Markdown (.md)</button>
+            <button class="export-option" data-format="pdf">PDF</button>
+            <button class="export-option" data-format="html">HTML</button>
+            <button class="cancel-btn" id="cancelExport">取消</button>
+        </div>
+    </div>
+    <script src="utils.js"></script>
+    <script src="storage.js"></script>
+    <script src="editor.js"></script>
+    <script src="export.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
